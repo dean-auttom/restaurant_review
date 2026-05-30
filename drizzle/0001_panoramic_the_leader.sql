@@ -1,0 +1,41 @@
+CREATE TABLE `restaurants` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`name` varchar(255) NOT NULL,
+	`description` text,
+	`address` varchar(500),
+	`cuisineType` enum('Asian','Caribbean','Oriental','Italian','American','Traditional','Other') NOT NULL,
+	`occasions` json NOT NULL,
+	`diningOptions` json NOT NULL,
+	`avgExpensePerHead` float NOT NULL,
+	`allergyInfo` text,
+	`avgFoodQuality` float NOT NULL DEFAULT 0,
+	`avgAmbiance` float NOT NULL DEFAULT 0,
+	`avgServiceQuality` float NOT NULL DEFAULT 0,
+	`avgCleanliness` float NOT NULL DEFAULT 0,
+	`avgSpeedOfService` float NOT NULL DEFAULT 0,
+	`avgValueForMoney` float NOT NULL DEFAULT 0,
+	`avgOverallScore` float NOT NULL DEFAULT 0,
+	`reviewCount` int NOT NULL DEFAULT 0,
+	`imageUrl` varchar(1024),
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `restaurants_id` PRIMARY KEY(`id`)
+);
+--> statement-breakpoint
+CREATE TABLE `reviews` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`restaurantId` int NOT NULL,
+	`sessionId` varchar(128) NOT NULL,
+	`reviewerName` varchar(128),
+	`foodQuality` int NOT NULL,
+	`ambiance` int NOT NULL,
+	`serviceQuality` int NOT NULL,
+	`cleanliness` int NOT NULL,
+	`speedOfService` int NOT NULL,
+	`valueForMoney` int NOT NULL,
+	`overallRating` enum('Excellent','Very Good','Average','Poor','Terrible') NOT NULL,
+	`overallScore` int NOT NULL,
+	`reviewText` text,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	CONSTRAINT `reviews_id` PRIMARY KEY(`id`)
+);
